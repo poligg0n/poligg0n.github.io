@@ -276,7 +276,7 @@
 
     if (index === -1) {
       root.innerHTML = `
-        <a class="back" href="index.html#work" data-i18n="project.back">${esc(t("project.back"))}</a>
+        <a class="back" href="./#work" data-i18n="project.back">${esc(t("project.back"))}</a>
         <h1 class="project__title" data-i18n="project.notFound">${esc(t("project.notFound"))}</h1>`;
       return;
     }
