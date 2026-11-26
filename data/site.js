@@ -26,9 +26,9 @@ window.SITE = {
 
   // Клиенты и опыт. Можно просто строкой, а можно { ru: "...", en: "..." }, если название отличается.
   clients: [
-    "Бренд One",
-    "Бренд Two",
-    "Студия Three",
+    "Brand One",
+    "Brand Two",
+    { ru: "Студия Three", en: "Studio Three" },
     { ru: "Фриланс — с 2020 года", en: "Freelance — since 2020" },
   ],
 

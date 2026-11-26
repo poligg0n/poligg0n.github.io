@@ -121,11 +121,13 @@
     const modal = document.getElementById("reel-modal");
     if (!modal) return null;
     const player = modal.querySelector(".player");
+    let returnFocus = null;
 
     function close() {
       modal.hidden = true;
       player.innerHTML = "";
       document.body.classList.remove("no-scroll");
+      if (returnFocus) returnFocus.focus();
     }
 
     modal.addEventListener("click", (event) => {
@@ -136,6 +138,7 @@
     });
 
     return function open(video) {
+      returnFocus = document.activeElement;
       renderPlayer(player, video, true);
       modal.hidden = false;
       document.body.classList.add("no-scroll");
@@ -177,6 +180,7 @@
 
   function renderGrid(alreadyShown) {
     const grid = document.getElementById("grid");
+    if (previewObserver) previewObserver.disconnect();
     grid.innerHTML = PROJECTS.map(
       (p, i) => `
       <a class="card reveal${alreadyShown ? " is-in" : ""}" href="project.html?id=${encodeURIComponent(p.id)}" style="--d:${(i % 2) * 90}ms">
