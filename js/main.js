@@ -88,10 +88,17 @@
       return;
     }
 
-    el.innerHTML = `
-      <div class="player__frame">
-        <iframe src="${embedUrl(source, video, autoplay)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>
-      </div>`;
+    // Пока не нажали ▶, показываем лёгкую обложку: сам плеер весит ~1 МБ и грузится только по клику
+    const inner = autoplay
+      ? `<iframe src="${embedUrl(source, video, true)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>`
+      : `<button type="button" class="player__facade" style="--ph:${esc(video.color || "#121212")}" aria-label="${esc(t("player.play"))}">
+           ${video.poster ? `<img src="${esc(video.poster)}" alt="" decoding="async">` : ""}
+           <span class="player__play" aria-hidden="true"></span>
+         </button>`;
+    el.innerHTML = `<div class="player__frame">${inner}</div>`;
+    if (!autoplay) {
+      el.querySelector(".player__facade").addEventListener("click", () => renderPlayer(el, video, true));
+    }
 
     if (available.length < 2) return;
 
@@ -111,7 +118,7 @@
       try {
         localStorage.setItem(SOURCE_KEY, button.dataset.source);
       } catch (e) {}
-      renderPlayer(el, video, true);
+      renderPlayer(el, video, autoplay);
     });
     el.append(bar);
   }
@@ -170,9 +177,10 @@
   function cardMedia(project, index) {
     if (project.preview) {
       const poster = project.poster ? ` poster="${esc(project.poster)}"` : "";
-      return `<video data-preview muted loop playsinline preload="metadata"${poster}><source src="${esc(project.preview)}" type="video/mp4"></video>`;
+      // preload="none": ролик начинает качаться только когда его запускают
+      return `<video data-preview muted loop playsinline preload="none"${poster}><source src="${esc(project.preview)}" type="video/mp4"></video>`;
     }
-    if (project.poster) return `<img src="${esc(project.poster)}" alt="" loading="lazy">`;
+    if (project.poster) return `<img src="${esc(project.poster)}" alt="" loading="lazy" decoding="async">`;
     return `<div class="ph" style="--ph:${esc(project.color || "#E6E3DD")}"><span>${String(index + 1).padStart(2, "0")}</span></div>`;
   }
 
@@ -207,6 +215,16 @@
         </span>
         <span class="hero__soon" data-i18n="hero.soon">${esc(t("hero.soon"))}</span>`;
     }
+
+    // Когда первый экран прокручен — останавливаем анимацию и луп, чтобы не грузить процессор
+    if (!hasIO) return;
+    new IntersectionObserver(([entry]) => {
+      screen.classList.toggle("is-paused", !entry.isIntersecting);
+      const video = screen.querySelector("video");
+      if (!video || reduceMotion) return;
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }).observe(screen);
   }
 
   function renderAbout() {
@@ -286,7 +304,7 @@
         .join("");
 
       document.getElementById("p-frames").innerHTML = p.frames.length
-        ? p.frames.map((src) => `<img src="${esc(src)}" alt="" loading="lazy">`).join("")
+        ? p.frames.map((src) => `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`).join("")
         : `<div class="frame-ph" style="--ph:${esc(p.color)}">${esc(t("project.framesSoon"))}</div>` +
           `<div class="frame-ph" style="--ph:${esc(p.color)}"></div>`;
 
