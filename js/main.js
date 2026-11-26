@@ -156,16 +156,14 @@
     document.querySelector("[data-lang-toggle]").addEventListener("click", () => I18N.toggle());
 
     const menuButton = document.querySelector("[data-menu-toggle]");
-    menuButton.addEventListener("click", () => {
-      const open = header.classList.toggle("menu-open");
+    function setMenu(open) {
+      header.classList.toggle("menu-open", open);
       menuButton.setAttribute("aria-expanded", open);
-    });
-    header.querySelectorAll(".nav a").forEach((link) =>
-      link.addEventListener("click", () => {
-        header.classList.remove("menu-open");
-        menuButton.setAttribute("aria-expanded", "false");
-      })
-    );
+      menuButton.dataset.i18n = open ? "nav.close" : "nav.menu";
+      menuButton.textContent = t(menuButton.dataset.i18n);
+    }
+    menuButton.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+    header.querySelectorAll(".nav a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
   }
 
   // ---------- Главная ----------

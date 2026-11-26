@@ -347,6 +347,32 @@ ul {
     aspect-ratio: 4 / 5;
   }
 
+  /* На узком экране пятна крупнее и ярче, иначе заглушка выглядит пустой */
+  .hero__placeholder {
+    filter: saturate(1.5);
+  }
+
+  .blob {
+    width: 95%;
+    filter: blur(40px);
+    opacity: 1;
+  }
+
+  .blob--1 {
+    left: -35%;
+    top: -15%;
+  }
+
+  .blob--2 {
+    right: -40%;
+    top: 30%;
+  }
+
+  .blob--3 {
+    left: -10%;
+    bottom: -30%;
+  }
+
   .hero__soon {
     display: none;
   }

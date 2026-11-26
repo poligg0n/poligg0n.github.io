@@ -3,6 +3,14 @@ window.I18N = (function () {
   const KEY = "lang";
 
   function detect() {
+    // Ссылка вида ...?lang=en сразу открывает нужный язык и запоминает его
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    if (fromUrl === "ru" || fromUrl === "en") {
+      try {
+        localStorage.setItem(KEY, fromUrl);
+      } catch (e) {}
+      return fromUrl;
+    }
     try {
       const saved = localStorage.getItem(KEY);
       if (saved === "ru" || saved === "en") return saved;
