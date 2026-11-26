@@ -621,7 +621,7 @@ ul {
   aspect-ratio: 16 / 9;
   border-radius: var(--radius);
   overflow: hidden;
-  background: #000;
+  background: var(--surface);
 }
 
 .player__frame iframe {
