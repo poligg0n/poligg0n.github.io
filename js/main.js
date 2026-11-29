@@ -189,7 +189,7 @@
     if (previewObserver) previewObserver.disconnect();
     grid.innerHTML = PROJECTS.map(
       (p, i) => `
-      <a class="card reveal${alreadyShown ? " is-in" : ""}" href="project.html?id=${encodeURIComponent(p.id)}" style="--d:${(i % 2) * 90}ms">
+      <a class="card reveal${alreadyShown ? " is-in" : ""}" href="project.html?id=${encodeURIComponent(p.id)}" style="--d:${(i % 3) * 90}ms">
         <div class="card__media">${cardMedia(p, i)}</div>
         <div class="card__caption">
           <h3 class="card__title">${esc(pick(p.title))}</h3>

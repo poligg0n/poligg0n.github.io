@@ -238,8 +238,8 @@ ul {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: calc(100svh - var(--header-h) - 32px);
+  aspect-ratio: 21 / 9;
+  max-height: 60svh;
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
@@ -350,7 +350,7 @@ ul {
 
 @media (max-width: 640px) {
   .hero__media {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
   }
 
   /* На узком экране пятна крупнее и ярче, иначе заглушка выглядит пустой */
@@ -406,13 +406,20 @@ ul {
 }
 
 /* ---------- Сетка проектов ---------- */
+/* 3 колонки на компьютере, 2 на планшете, 1 на телефоне */
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(40px, 6vw, 80px) clamp(16px, 2.5vw, 32px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 24px);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -451,7 +458,7 @@ ul {
 }
 
 .ph span {
-  font-size: clamp(56px, 7vw, 104px);
+  font-size: clamp(48px, 5vw, 80px);
   font-weight: 500;
   letter-spacing: -0.05em;
   line-height: 0.8;
