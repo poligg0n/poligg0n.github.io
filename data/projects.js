@@ -27,7 +27,7 @@ window.PROJECTS = [
       en: "A short description of the brief: what the client needed, what idea you proposed and how you brought it to life.",
     },
     credits: [
-      { role: { ru: "Моушен-дизайн", en: "Motion design" }, name: { ru: "Имя Фамилия", en: "Name Surname" } },
+      { role: { ru: "Моушен-дизайн", en: "Motion design" }, name: { ru: "Полина Сомова", en: "Polina Somova" } },
       { role: { ru: "Звук", en: "Sound" }, name: "Name Surname" },
     ],
     frames: [],
@@ -41,7 +41,7 @@ window.PROJECTS = [
     color: "#D9E2E4",
     preview: "", poster: "", vimeo: "", vk: null,
     task: { ru: "Описание задачи проекта.", en: "Project brief description." },
-    credits: [{ role: { ru: "3D и анимация", en: "3D & animation" }, name: { ru: "Имя Фамилия", en: "Name Surname" } }],
+    credits: [{ role: { ru: "3D и анимация", en: "3D & animation" }, name: { ru: "Полина Сомова", en: "Polina Somova" } }],
     frames: [],
   },
   {
@@ -53,7 +53,7 @@ window.PROJECTS = [
     color: "#E6DCE3",
     preview: "", poster: "", vimeo: "", vk: null,
     task: { ru: "Описание задачи проекта.", en: "Project brief description." },
-    credits: [{ role: { ru: "Дизайн и анимация", en: "Design & animation" }, name: { ru: "Имя Фамилия", en: "Name Surname" } }],
+    credits: [{ role: { ru: "Дизайн и анимация", en: "Design & animation" }, name: { ru: "Полина Сомова", en: "Polina Somova" } }],
     frames: [],
   },
   {
@@ -65,7 +65,7 @@ window.PROJECTS = [
     color: "#DCDFEA",
     preview: "", poster: "", vimeo: "", vk: null,
     task: { ru: "Описание задачи проекта.", en: "Project brief description." },
-    credits: [{ role: { ru: "Анимация", en: "Animation" }, name: { ru: "Имя Фамилия", en: "Name Surname" } }],
+    credits: [{ role: { ru: "Анимация", en: "Animation" }, name: { ru: "Полина Сомова", en: "Polina Somova" } }],
     frames: [],
   },
   {
@@ -77,7 +77,7 @@ window.PROJECTS = [
     color: "#EAE3CF",
     preview: "", poster: "", vimeo: "", vk: null,
     task: { ru: "Описание задачи проекта.", en: "Project brief description." },
-    credits: [{ role: { ru: "Всё", en: "Everything" }, name: { ru: "Имя Фамилия", en: "Name Surname" } }],
+    credits: [{ role: { ru: "Всё", en: "Everything" }, name: { ru: "Полина Сомова", en: "Polina Somova" } }],
     frames: [],
   },
   {
@@ -89,7 +89,7 @@ window.PROJECTS = [
     color: "#DFE6D8",
     preview: "", poster: "", vimeo: "", vk: null,
     task: { ru: "Описание задачи проекта.", en: "Project brief description." },
-    credits: [{ role: { ru: "Моушен-дизайн", en: "Motion design" }, name: { ru: "Имя Фамилия", en: "Name Surname" } }],
+    credits: [{ role: { ru: "Моушен-дизайн", en: "Motion design" }, name: { ru: "Полина Сомова", en: "Polina Somova" } }],
     frames: [],
   },
   {
@@ -101,7 +101,7 @@ window.PROJECTS = [
     color: "#E9DAD3",
     preview: "", poster: "", vimeo: "", vk: null,
     task: { ru: "Описание задачи проекта.", en: "Project brief description." },
-    credits: [{ role: { ru: "Дизайн", en: "Design" }, name: { ru: "Имя Фамилия", en: "Name Surname" } }],
+    credits: [{ role: { ru: "Дизайн", en: "Design" }, name: { ru: "Полина Сомова", en: "Polina Somova" } }],
     frames: [],
   },
   {
@@ -113,7 +113,7 @@ window.PROJECTS = [
     color: "#D8DDE2",
     preview: "", poster: "", vimeo: "", vk: null,
     task: { ru: "Описание задачи проекта.", en: "Project brief description." },
-    credits: [{ role: { ru: "Всё", en: "Everything" }, name: { ru: "Имя Фамилия", en: "Name Surname" } }],
+    credits: [{ role: { ru: "Всё", en: "Everything" }, name: { ru: "Полина Сомова", en: "Polina Somova" } }],
     frames: [],
   },
 ];
