@@ -486,10 +486,11 @@ ul {
 }
 
 /* ---------- Обо мне ---------- */
+/* Фото — небольшая колонка слева, остальное место отдаём тексту */
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(32px, 6vw, 96px);
+  grid-template-columns: clamp(150px, 15vw, 224px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
   align-items: start;
 }
 
@@ -499,7 +500,7 @@ ul {
   }
 
   .about__photo {
-    max-width: 420px;
+    max-width: 168px;
   }
 }
 
